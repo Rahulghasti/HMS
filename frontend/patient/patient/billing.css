@@ -1,0 +1,753 @@
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+  color: #0f172a;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 18px 40px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.header h1 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.header button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.header button:hover {
+  background: #f1f5f9;
+}
+
+.header button:last-child {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-header h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  font-size: 16px;
+  color: #64748b;
+}
+
+/* ===== TABLE CONTAINER ===== */
+.table-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+/* ===== BILLING TABLE ===== */
+.billing-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.billing-table thead {
+  background: #f8fafc;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.billing-table th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.billing-table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: all 0.2s;
+}
+
+.billing-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.billing-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.billing-table td {
+  padding: 18px 20px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.bill-number {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  color: #1e4fa1;
+}
+
+.amount {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.due-amount {
+  font-weight: 700;
+  color: #dc2626;
+}
+
+/* ===== STATUS BADGES ===== */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-paid {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-partial {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-view {
+  background: #1e4fa1;
+  color: white;
+}
+
+.btn-view:hover {
+  background: #163a7a;
+  transform: translateY(-1px);
+}
+
+.btn-download {
+  background: #10b981;
+  color: white;
+}
+
+.btn-download:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+.btn-print {
+  background: #6366f1;
+  color: white;
+}
+
+.btn-print:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+/* ===== PENDING DUES SECTION ===== */
+.pending-dues-section {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+}
+
+.dues-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 16px;
+}
+
+.dues-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dues-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+}
+
+.dues-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #78350f;
+}
+
+.dues-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #dc2626;
+}
+
+.dues-message {
+  font-size: 14px;
+  color: #78350f;
+  line-height: 1.6;
+}
+
+.btn-pay-now {
+  align-self: flex-start;
+  padding: 12px 24px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-pay-now:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+/* ===== NO DUES SECTION ===== */
+.no-dues-section {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  border: 2px solid #10b981;
+  border-radius: 12px;
+  margin-bottom: 32px;
+}
+
+.no-dues-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.no-dues-section h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #065f46;
+  margin-bottom: 8px;
+}
+
+.no-dues-section p {
+  font-size: 15px;
+  color: #047857;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 15px;
+  color: #64748b;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 28px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.modal-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.modal-body {
+  padding: 28px;
+}
+
+/* ===== INVOICE HEADER ===== */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 20px;
+  border-bottom: 3px solid #1e4fa1;
+  margin-bottom: 24px;
+}
+
+.hospital-info h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1e4fa1;
+  margin-bottom: 8px;
+}
+
+.hospital-info p {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.invoice-meta {
+  text-align: right;
+}
+
+.invoice-meta h3 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1e4fa1;
+  margin-bottom: 12px;
+}
+
+.meta-item {
+  margin-bottom: 8px;
+}
+
+.meta-item:last-child {
+  margin-bottom: 0;
+}
+
+.meta-label {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.meta-value {
+  font-size: 13px;
+  color: #0f172a;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+/* ===== PATIENT INFO ===== */
+.patient-info {
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.patient-info h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.patient-info p {
+  font-size: 14px;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+/* ===== SERVICES SECTION ===== */
+.services-section {
+  margin-bottom: 24px;
+}
+
+.services-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.services-table thead {
+  background: #1e4fa1;
+  color: white;
+}
+
+.services-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.services-table th:last-child,
+.services-table td:last-child {
+  text-align: right;
+}
+
+.services-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.services-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.services-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.services-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* ===== BILL SUMMARY ===== */
+.bill-summary {
+  margin-top: 24px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 15px;
+  color: #334155;
+}
+
+.total-row {
+  border-top: 2px solid #1e4fa1;
+  margin-top: 10px;
+  padding-top: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.paid-row {
+  color: #059669;
+  font-weight: 600;
+}
+
+.due-row {
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ===== PAYMENT INFO ===== */
+.payment-info {
+  margin-top: 24px;
+  padding: 20px;
+  background: #d1fae5;
+  border-left: 4px solid #10b981;
+  border-radius: 8px;
+}
+
+.payment-info h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #065f46;
+  margin-bottom: 10px;
+}
+
+.payment-info p {
+  font-size: 14px;
+  color: #047857;
+  margin-bottom: 6px;
+}
+
+.payment-info p strong {
+  color: #065f46;
+}
+
+/* ===== MODAL FOOTER ===== */
+.modal-footer {
+  padding: 20px 28px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #1e4fa1;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #163a7a;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #0f172a;
+}
+
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .header {
+    padding: 16px 20px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .container {
+    padding: 24px 16px;
+  }
+
+  .page-header h2 {
+    font-size: 24px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .billing-table th,
+  .billing-table td {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .modal-content {
+    width: 95%;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 20px;
+  }
+
+  .invoice-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .invoice-meta {
+    text-align: left;
+  }
+
+  .dues-amount {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  .modal-content,
+  .modal-content * {
+    visibility: visible;
+  }
+  
+  .modal-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  
+  .modal-header,
+  .modal-footer,
+  .modal-overlay {
+    display: none !important;
+  }
+  
+  .modal-body {
+    padding: 20px;
+  }
+  
+  /* Prevent page breaks inside important sections */
+  .invoice-header,
+  .patient-info,
+  .services-section,
+  .bill-summary,
+  .payment-info {
+    page-break-inside: avoid;
+  }
+}

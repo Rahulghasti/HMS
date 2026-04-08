@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Appointment - ITiVAT MED</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="book_appointment.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <button onclick="location.href='patient_dashboard.html'">← Back to Dashboard</button>
+    <h1>ITiVAT MED</h1>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    
+    <!-- PAGE TITLE -->
+    <div class="page-header">
+      <h2>Book Appointment</h2>
+      <p>Schedule your appointment with our specialists</p>
+    </div>
+
+    <!-- APPOINTMENT FORM CARD -->
+    <div class="form-card">
+      
+      <!-- SECTION 1: DEPARTMENT SELECTION -->
+      <div class="form-section">
+        <h3 class="section-title">Select Department</h3>
+        <div class="form-group">
+          <label for="department">Department</label>
+          <select id="department" class="form-input" onchange="loadDoctors()">
+            <option value="">-- Select Department --</option>
+            <option value="general">General Medicine</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="neurology">Neurology</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="dermatology">Dermatology</option>
+          </select>
+          <span class="error-msg" id="departmentError"></span>
+        </div>
+      </div>
+
+      <!-- SECTION 2: DOCTOR SELECTION -->
+      <div class="form-section">
+        <h3 class="section-title">Select Doctor</h3>
+        <div class="form-group">
+          <label for="doctor">Doctor</label>
+          <select id="doctor" class="form-input" disabled>
+            <option value="">-- Select Department First --</option>
+          </select>
+          <span class="error-msg" id="doctorError"></span>
+        </div>
+      </div>
+
+      <!-- SECTION 3: APPOINTMENT DATE -->
+      <div class="form-section">
+        <h3 class="section-title">Select Date</h3>
+        <div class="form-group">
+          <label for="appointmentDate">Appointment Date</label>
+          <input type="date" id="appointmentDate" class="form-input" />
+          <span class="error-msg" id="dateError"></span>
+        </div>
+      </div>
+
+      <!-- SECTION 4: TIME SLOT SELECTION -->
+      <div class="form-section">
+        <h3 class="section-title">Select Time Slot</h3>
+        <div class="time-slots-grid">
+          <button class="time-slot" onclick="selectTimeSlot(this, '09:00 AM')">09:00 AM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '09:30 AM')">09:30 AM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '10:00 AM')">10:00 AM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '10:30 AM')">10:30 AM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '11:00 AM')">11:00 AM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '11:30 AM')">11:30 AM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '02:00 PM')">02:00 PM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '02:30 PM')">02:30 PM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '03:00 PM')">03:00 PM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '03:30 PM')">03:30 PM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '04:00 PM')">04:00 PM</button>
+          <button class="time-slot" onclick="selectTimeSlot(this, '04:30 PM')">04:30 PM</button>
+        </div>
+        <input type="hidden" id="selectedTime" />
+        <span class="error-msg" id="timeError"></span>
+      </div>
+
+      <!-- SECTION 5: VISIT TYPE -->
+      <div class="form-section">
+        <h3 class="section-title">Visit Type</h3>
+        <div class="form-group">
+          <label for="visitType">Visit Type</label>
+          <select id="visitType" class="form-input">
+            <option value="new">New Visit</option>
+            <option value="followup">Follow-up</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SECTION 6: REASON FOR VISIT -->
+      <div class="form-section">
+        <h3 class="section-title">Reason for Visit</h3>
+        <div class="form-group">
+          <label for="reason">Reason for Visit</label>
+          <textarea id="reason" class="form-input" rows="4" placeholder="Describe your symptoms or reason for consultation"></textarea>
+          <span class="error-msg" id="reasonError"></span>
+        </div>
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+      <div class="form-actions">
+        <button class="btn-secondary" onclick="cancelAppointment()">Cancel</button>
+        <button class="btn-primary" onclick="confirmAppointment()">Confirm Appointment</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal" id="confirmationModal">
+    <div class="modal-overlay" onclick="closeConfirmationModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Confirm Appointment</h3>
+        <button class="modal-close" onclick="closeConfirmationModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <p class="confirmation-text">Please review your appointment details:</p>
+        
+        <div class="appointment-summary">
+          <div class="summary-row">
+            <span class="summary-label">Doctor:</span>
+            <span class="summary-value" id="confirmDoctor"></span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Department:</span>
+            <span class="summary-value" id="confirmDepartment"></span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Date:</span>
+            <span class="summary-value" id="confirmDate"></span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Time:</span>
+            <span class="summary-value" id="confirmTime"></span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Visit Type:</span>
+            <span class="summary-value" id="confirmVisitType"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeConfirmationModal()">Cancel</button>
+        <button class="btn-primary" onclick="finalizeAppointment()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="book_appointment.js"></script>
+
+</body>
+</html>

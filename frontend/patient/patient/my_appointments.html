@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Appointments - ITiVAT MED</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="my_appointments.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <button onclick="location.href='patient_dashboard.html'">← Back to Dashboard</button>
+    <h1>ITiVAT MED</h1>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h2>My Appointments</h2>
+      <button class="btn-primary" onclick="location.href='book_appointment.html'">
+        + Book New Appointment
+      </button>
+    </div>
+
+    <!-- APPOINTMENTS TABLE -->
+    <div class="table-card">
+      <div class="table-container">
+        <table class="appointments-table">
+          <thead>
+            <tr>
+              <th>Doctor Name</th>
+              <th>Department</th>
+              <th>Appointment Date</th>
+              <th>Appointment Time</th>
+              <th>Visit Type</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsTableBody">
+            <!-- Appointments will be loaded here by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- EMPTY STATE (Hidden by default) -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-icon">📅</div>
+        <h3>You have no appointments scheduled.</h3>
+        <button class="btn-primary" onclick="location.href='book_appointment.html'">
+          Book Appointment
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CANCEL APPOINTMENT MODAL -->
+  <div class="modal" id="cancelModal">
+    <div class="modal-overlay" onclick="closeCancelModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Cancel Appointment</h3>
+        <button class="modal-close" onclick="closeCancelModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <p class="warning-text">Are you sure you want to cancel this appointment?</p>
+        <div class="appointment-info">
+          <p><strong>Doctor:</strong> <span id="cancelDoctor"></span></p>
+          <p><strong>Date:</strong> <span id="cancelDate"></span></p>
+          <p><strong>Time:</strong> <span id="cancelTime"></span></p>
+        </div>
+        <p class="note-text">This action cannot be undone.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeCancelModal()">No, Go Back</button>
+        <button class="btn-danger" onclick="confirmCancel()">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESCHEDULE APPOINTMENT MODAL -->
+  <div class="modal" id="rescheduleModal">
+    <div class="modal-overlay" onclick="closeRescheduleModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Reschedule Appointment</h3>
+        <button class="modal-close" onclick="closeRescheduleModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="current-appointment-info">
+          <p class="info-label">Current Appointment:</p>
+          <p class="info-value" id="currentAppointment"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="newDate">New Date</label>
+          <input type="date" id="newDate" class="form-input" />
+          <span class="error-msg" id="dateError"></span>
+        </div>
+
+        <div class="form-group">
+          <label>New Time Slot</label>
+          <div class="time-slots-grid">
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '09:00 AM')">09:00 AM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '09:30 AM')">09:30 AM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '10:00 AM')">10:00 AM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '10:30 AM')">10:30 AM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '11:00 AM')">11:00 AM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '11:30 AM')">11:30 AM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '02:00 PM')">02:00 PM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '02:30 PM')">02:30 PM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '03:00 PM')">03:00 PM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '03:30 PM')">03:30 PM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '04:00 PM')">04:00 PM</button>
+            <button class="time-slot" onclick="selectNewTimeSlot(this, '04:30 PM')">04:30 PM</button>
+          </div>
+          <input type="hidden" id="newTimeSlot" />
+          <span class="error-msg" id="timeError"></span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeRescheduleModal()">Cancel</button>
+        <button class="btn-primary" onclick="confirmReschedule()">Confirm Reschedule</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="my_appointments.js"></script>
+
+</body>
+</html>

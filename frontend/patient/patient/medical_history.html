@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Medical History - ITiVAT MED</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="medical_history.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <button onclick="location.href='patient_dashboard.html'">← Back to Dashboard</button>
+    <h1>ITiVAT MED</h1>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h2>Medical History</h2>
+      <p>Your complete medical visit history</p>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline" id="timeline">
+      <!-- Timeline items will be loaded here by JavaScript -->
+    </div>
+
+    <!-- EMPTY STATE (Hidden by default) -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <div class="empty-icon">📋</div>
+      <h3>No Medical History Found</h3>
+      <p>You don't have any recorded visits yet.</p>
+    </div>
+
+  </div>
+
+  <!-- VIEW DETAILS MODAL -->
+  <div class="modal" id="detailsModal">
+    <div class="modal-overlay" onclick="closeDetailsModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Visit Details</h3>
+        <button class="modal-close" onclick="closeDetailsModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Visit Information Card -->
+        <div class="info-card">
+          <h4 class="card-title">Visit Information</h4>
+          <div class="detail-row">
+            <span class="detail-label">Visit Date:</span>
+            <span class="detail-value" id="detailDate"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Doctor:</span>
+            <span class="detail-value" id="detailDoctor"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Department:</span>
+            <span class="detail-value" id="detailDepartment"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Follow-up Date:</span>
+            <span class="detail-value" id="detailFollowUpDate"></span>
+          </div>
+        </div>
+
+        <!-- Chief Complaint Card -->
+        <div class="info-card">
+          <h4 class="card-title">Chief Complaint</h4>
+          <p class="section-content" id="detailChiefComplaint"></p>
+        </div>
+
+        <!-- Diagnosis Card -->
+        <div class="info-card">
+          <h4 class="card-title">Diagnosis</h4>
+          <p class="section-content" id="detailDiagnosis"></p>
+        </div>
+
+        <!-- Treatment Given Card -->
+        <div class="info-card">
+          <h4 class="card-title">Treatment Given</h4>
+          <p class="section-content" id="detailTreatment"></p>
+        </div>
+
+        <!-- Attached Documents Card -->
+        <div class="info-card">
+          <h4 class="card-title">Attached Documents</h4>
+          <div id="detailDocuments" class="documents-list">
+            <!-- Documents will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="closeDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="medical_history.js"></script>
+
+</body>
+</html>

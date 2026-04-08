@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient Dashboard - ITiVAT MED</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="patient_dashboard.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <button onclick="location.href='../index.html'">← Back to Home</button>
+    <h1>ITiVAT MED</h1>
+    <div class="header-actions">
+      <button class="btn-notifications" onclick="location.href='notifications.html'" title="Notifications">
+        🔔
+        <span class="notification-badge">3</span>
+      </button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    
+    <!-- PAGE TITLE -->
+    <div class="page-header">
+      <h2>Patient Dashboard</h2>
+      <p>Welcome back! Here's your health overview</p>
+    </div>
+
+    <!-- TOP GRID: 3 CARDS -->
+    <div class="dashboard-grid">
+      
+      <!-- 1. PROFILE SUMMARY CARD -->
+      <div class="card profile-card">
+        <div class="card-header">
+          <h3>Profile Summary</h3>
+          <span class="icon">👤</span>
+        </div>
+        <div class="card-body">
+          <div class="profile-info">
+            <div class="info-row">
+              <span class="label">Patient Name:</span>
+              <span class="value" id="patientName">Loading…</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Age:</span>
+              <span class="value" id="patientAge">Loading…</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Mobile Number:</span>
+              <span class="value" id="patientPhone">Loading…</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Email:</span>
+              <span class="value" id="patientEmail">Loading…</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Address:</span>
+              <span class="value" id="patientAddress">Loading…</span>
+            </div>
+          </div>
+          <button class="btn-secondary" onclick="editProfile()">Edit Profile</button>
+        </div>
+      </div>
+
+      <!-- 2. UPCOMING APPOINTMENT CARD -->
+      <div class="card appointment-card">
+        <div class="card-header">
+          <h3>Upcoming Appointment</h3>
+          <span class="icon">📅</span>
+        </div>
+        <div class="card-body">
+
+          <!-- WITH APPOINTMENT -->
+          <div class="appointment-info" id="appointmentExists" style="display:none;">
+            <div class="appointment-date">
+              <div class="date-box">
+                <span class="day" id="appointmentDay">—</span>
+                <span class="month" id="appointmentMonth">—</span>
+              </div>
+              <div class="appointment-details">
+                <h4 id="apptDoctorName">—</h4>
+                <p class="specialty" id="apptDepartment">—</p>
+                <p class="time">⏰ <span id="apptTimeSlot">—</span></p>
+              </div>
+            </div>
+            <div class="appointment-status">
+              <span class="badge" id="apptStatusBadge">—</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="appointment-actions" id="appointmentActions" style="display:none;">
+            <button class="btn-action btn-reschedule" onclick="rescheduleAppointment()">
+              Reschedule Appointment
+            </button>
+            <button class="btn-action btn-cancel" onclick="cancelAppointment()">
+              Cancel Appointment
+            </button>
+          </div>
+
+          <!-- NO APPOINTMENT -->
+          <div class="no-appointment" id="noAppointment" style="display:none;">
+            <div class="empty-state">
+              <div class="empty-icon">📅</div>
+              <p class="empty-message">No upcoming appointments scheduled.</p>
+              <button class="btn-primary" onclick="bookAppointment()" style="margin-top: 16px;">
+                Book New Appointment
+              </button>
+            </div>
+          </div>
+
+          <!-- LOADING STATE -->
+          <div id="appointmentLoading">
+            <p style="color:#94a3b8; text-align:center; padding:20px;">Loading…</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. RECENT VISITS SECTION -->
+      <div class="card visits-card">
+        <div class="card-header">
+          <h3>Recent Visits</h3>
+          <span class="icon">🏥</span>
+        </div>
+        <div class="card-body">
+          
+          <!-- VISITS TABLE -->
+          <div class="visits-table-container" id="visitsTableContainer">
+            <table class="visits-table">
+              <thead>
+                <tr>
+                  <th>Visit Date</th>
+                  <th>Doctor Name</th>
+                  <th>Department</th>
+                  <th>Diagnosis</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Mar 1, 2026</td>
+                  <td>Dr. Michael Chen</td>
+                  <td>Neurology</td>
+                  <td>Migraine Treatment</td>
+                  <td>
+                    <button class="btn-view" onclick="viewVisitDetails('visit1')">View Details</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Feb 15, 2026</td>
+                  <td>Dr. Sarah Johnson</td>
+                  <td>Cardiology</td>
+                  <td>Routine Checkup</td>
+                  <td>
+                    <button class="btn-view" onclick="viewVisitDetails('visit2')">View Details</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Jan 28, 2026</td>
+                  <td>Dr. Emily Davis</td>
+                  <td>General Medicine</td>
+                  <td>Fever & Cold</td>
+                  <td>
+                    <button class="btn-view" onclick="viewVisitDetails('visit3')">View Details</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Jan 10, 2026</td>
+                  <td>Dr. Robert Wilson</td>
+                  <td>Orthopedics</td>
+                  <td>Knee Pain Assessment</td>
+                  <td>
+                    <button class="btn-view" onclick="viewVisitDetails('visit4')">View Details</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Dec 20, 2025</td>
+                  <td>Dr. Lisa Anderson</td>
+                  <td>Dermatology</td>
+                  <td>Skin Allergy</td>
+                  <td>
+                    <button class="btn-view" onclick="viewVisitDetails('visit5')">View Details</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- NO VISITS MESSAGE (Hidden by default) -->
+          <div class="no-visits" id="noVisits" style="display: none;">
+            <div class="empty-state">
+              <div class="empty-icon">🏥</div>
+              <p class="empty-message">No previous visits available.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. QUICK ACTIONS PANEL -->
+    <div class="quick-actions">
+      <h3>Quick Actions</h3>
+      <div class="actions-grid">
+        
+        <div class="action-card" onclick="bookAppointment()">
+          <div class="action-icon">📅</div>
+          <h4>Book Appointment</h4>
+          <p>Schedule a new appointment</p>
+        </div>
+
+        <div class="action-card" onclick="viewPrescriptions()">
+          <div class="action-icon">💊</div>
+          <h4>View Prescriptions</h4>
+          <p>Access your prescriptions</p>
+        </div>
+
+        <div class="action-card" onclick="viewLabReports()">
+          <div class="action-icon">🔬</div>
+          <h4>View Lab Reports</h4>
+          <p>Check your lab test results</p>
+        </div>
+
+        <div class="action-card" onclick="viewBills()">
+          <div class="action-icon">💳</div>
+          <h4>View Bills</h4>
+          <p>View billing & payment history</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RESCHEDULE MODAL -->
+  <div class="modal" id="rescheduleModal">
+    <div class="modal-overlay" onclick="closeRescheduleModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Reschedule Appointment</h3>
+        <button class="modal-close" onclick="closeRescheduleModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="current-appointment-info">
+          <p class="info-label">Current Appointment:</p>
+          <p class="info-value" id="currentAppointmentText">—</p>
+        </div>
+
+        <div class="form-group">
+          <label for="rescheduleDoctor">Select Doctor</label>
+          <select id="rescheduleDoctor" class="form-input">
+            <option value="dr-sarah">Dr. Sarah Johnson - Cardiology</option>
+            <option value="dr-michael">Dr. Michael Chen - Neurology</option>
+            <option value="dr-emily">Dr. Emily Davis - General Medicine</option>
+            <option value="dr-robert">Dr. Robert Wilson - Orthopedics</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rescheduleDate">Select New Date</label>
+          <input type="date" id="rescheduleDate" class="form-input" />
+        </div>
+
+        <div class="form-group">
+          <label>Select Time Slot</label>
+          <div class="time-slots">
+            <button class="time-slot" onclick="selectTimeSlot(this, '09:00 AM')">09:00 AM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '09:30 AM')">09:30 AM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '10:00 AM')">10:00 AM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '10:30 AM')">10:30 AM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '11:00 AM')">11:00 AM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '11:30 AM')">11:30 AM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '02:00 PM')">02:00 PM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '02:30 PM')">02:30 PM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '03:00 PM')">03:00 PM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '03:30 PM')">03:30 PM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '04:00 PM')">04:00 PM</button>
+            <button class="time-slot" onclick="selectTimeSlot(this, '04:30 PM')">04:30 PM</button>
+          </div>
+          <input type="hidden" id="selectedTime" />
+        </div>
+
+        <div class="form-group">
+          <label for="rescheduleReason">Reason for Rescheduling (Optional)</label>
+          <textarea id="rescheduleReason" class="form-input" rows="3" placeholder="Enter reason..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeRescheduleModal()">Cancel</button>
+        <button class="btn-primary" onclick="confirmReschedule()">Confirm Reschedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISIT DETAILS MODAL -->
+  <div class="modal" id="visitDetailsModal">
+    <div class="modal-overlay" onclick="closeVisitDetailsModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Visit Details</h3>
+        <button class="modal-close" onclick="closeVisitDetailsModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="visit-detail-section">
+          <div class="detail-row">
+            <span class="detail-label">Visit Date:</span>
+            <span class="detail-value" id="visitDate"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Doctor:</span>
+            <span class="detail-value" id="visitDoctor"></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Department:</span>
+            <span class="detail-value" id="visitDepartment"></span>
+          </div>
+        </div>
+
+        <div class="visit-detail-section">
+          <h4 class="section-title">Diagnosis</h4>
+          <p class="section-content" id="visitDiagnosis"></p>
+        </div>
+
+        <div class="visit-detail-section">
+          <h4 class="section-title">Symptoms</h4>
+          <p class="section-content" id="visitSymptoms"></p>
+        </div>
+
+        <div class="visit-detail-section">
+          <h4 class="section-title">Prescription</h4>
+          <p class="section-content" id="visitPrescription"></p>
+        </div>
+
+        <div class="visit-detail-section">
+          <h4 class="section-title">Doctor's Notes</h4>
+          <p class="section-content" id="visitNotes"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="closeVisitDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div class="modal" id="editProfileModal">
+    <div class="modal-overlay" onclick="closeEditProfileModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="modal-close" onclick="closeEditProfileModal()">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="editName">Patient Name</label>
+          <input type="text" id="editName" class="form-input" value="" />
+        </div>
+
+        <div class="form-group">
+          <label for="editAge">Age</label>
+          <input type="number" id="editAge" class="form-input" value="" />
+        </div>
+
+        <div class="form-group">
+          <label for="editMobile">Mobile Number</label>
+          <input type="tel" id="editMobile" class="form-input" value="" maxlength="15" />
+        </div>
+
+        <div class="form-group">
+          <label for="editEmail">Email</label>
+          <input type="email" id="editEmail" class="form-input" value="" />
+        </div>
+
+        <div class="form-group">
+          <label for="editAddress">Address</label>
+          <textarea id="editAddress" class="form-input" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeEditProfileModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="patient_dashboard.js"></script>
+
+</body>
+</html>

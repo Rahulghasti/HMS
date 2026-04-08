@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>New Patient Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="patient_register.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <!-- BACK BUTTON -->
+      <button
+        class="back-btn"
+        onclick="window.location.href='patient_portal.html'"
+      >
+        ← Back
+      </button>
+
+      <!-- BRAND -->
+      <div class="header-brand">
+        <img src="../../itivat_logo.jpg" alt="ITiVAT Logo" class="brand-logo" />
+        <div>
+          <h1>ITiVAT MED</h1>
+          <p>New Patient Registration</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- REGISTRATION FORM -->
+    <section class="register-container">
+    <form method="POST" action="register.php" id="registerForm">
+      <!-- PERSONAL INFORMATION -->
+      <div class="card">
+        <h2>Personal Information</h2>
+
+        <label>Full Name</label>
+        <input type="text" id="full_name" name="full_name" placeholder="Enter full name" required />
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone_number" name="phone_number" placeholder="Enter phone number" required />
+
+        <label>Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter email address" required />
+
+        <label>Create Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required />
+
+        <label>Confirm Password</label>
+        <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm password" required />
+        <span id="passwordError" style="display:none; color:#dc2626; font-size:13px; margin-top:4px; display:none;">Passwords do not match</span>
+
+        <label>Address</label>
+        <textarea id="address" name="address" placeholder="Enter address" required></textarea>
+
+        <div class="row">
+          <div>
+            <label>Age</label>
+            <input type="number" id="age" name="age" placeholder="Age" min="1" required />
+          </div>
+          <div>
+            <label>Height (cm)</label>
+            <input type="number" id="height_cm" name="height_cm" placeholder="Height" min="0.01" step="0.01" required />
+          </div>
+          <div>
+            <label>Weight (kg)</label>
+            <input type="number" id="weight_kg" name="weight_kg" placeholder="Weight" min="0.01" step="0.01" required />
+          </div>
+        </div>
+      </div>
+
+      <!-- GUARDIAN DETAILS -->
+      <div class="card">
+        <h2>Guardian Details</h2>
+
+        <label>Guardian Name</label>
+        <input type="text" id="guardian_name" name="guardian_name" placeholder="Guardian name" />
+
+        <label>Guardian Phone Number</label>
+        <input type="tel" id="guardian_phone" name="guardian_phone" placeholder="Guardian phone number" />
+
+        <label>Guardian Address</label>
+        <textarea id="guardian_address" name="guardian_address" placeholder="Guardian address"></textarea>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="actions">
+        <button type="submit" id="submitBtn">Register</button>
+        <p>
+          Already registered?
+          <a href="Patient_portal.html">Back to Login</a>
+        </p>
+      </div>
+    </form>
+    </section>
+
+    <script src="patient_register.js"></script>
+  </body>
+</html>

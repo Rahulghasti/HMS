@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Doctor Login | ITiVAT MED</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="doctor_portal.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="header-brand">
+        <img src="../itivat_logo.jpg" alt="ITiVAT MED Logo" />
+        <h1>ITiVAT MED</h1>
+      </div>
+    </header>
+
+    <!-- MAIN SECTION -->
+    <section class="main-container">
+      <!-- LEFT QUOTE SECTION -->
+      <div class="quote-section">
+        <p class="quote-text">
+          “Wherever the art of Medicine is loved, there is also a love of
+          Humanity.”
+        </p>
+
+        <div class="quote-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <!-- RIGHT LOGIN CARD -->
+      <div class="login-card">
+        <h2>Doctor Login</h2>
+
+        <label>Doctor ID</label>
+        <input type="text" id="doctorId" placeholder="Doctor ID" />
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Password" />
+
+        <button id="loginBtn">LOGIN</button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>
+        <strong>ITiVAT MED</strong>
+        <p>Advanced healthcare with compassion.</p>
+      </div>
+
+      <div>
+        <strong>Support</strong>
+        <p>Emergency: 102</p>
+        <p>Ambulance: 108</p>
+      </div>
+
+      <div>
+        <strong>Contact</strong>
+        <p>📞 +91 8688335508</p>
+        <p>📍 Hyderabad, India</p>
+        <p>📧 company support : admin@itivat.com</p>
+      </div>
+    </footer>
+
+    <script>
+      // Doctor credentials
+      const doctors = [
+        { id: 'doctor', password: 'doctor', name: 'Dr. Demo User' },
+        { id: 'DOC001', password: 'doctor123', name: 'Dr. Rajesh Sharma' },
+        { id: 'DOC002', password: 'doctor123', name: 'Dr. Priya Patel' },
+        { id: 'DOC003', password: 'doctor123', name: 'Dr. Amit Reddy' }
+      ];
+
+      // Login function
+      function doLogin() {
+        const doctorId = document.getElementById('doctorId').value.trim();
+        const password = document.getElementById('password').value.trim();
+        
+        if (!doctorId || !password) {
+          alert('Please enter both Doctor ID and Password');
+          return;
+        }
+        
+        const doctor = doctors.find(d => d.id === doctorId && d.password === password);
+        
+        if (doctor) {
+          localStorage.setItem('doctorName', doctor.name);
+          localStorage.setItem('doctorId', doctor.id);
+          window.location.href = 'doctor_dashboard.html';
+        } else {
+          alert('Invalid credentials!\\n\\nTry:\\nDoctor ID: doctor\\nPassword: doctor');
+        }
+      }
+
+      // Attach event listeners when page loads
+      window.onload = function() {
+        document.getElementById('loginBtn').onclick = doLogin;
+        
+        document.getElementById('password').onkeypress = function(e) {
+          if (e.key === 'Enter') doLogin();
+        };
+        
+        document.getElementById('doctorId').onkeypress = function(e) {
+          if (e.key === 'Enter') doLogin();
+        };
+      };
+    </script>
+    <script src="doctor.js"></script>
+  </body>
+</html>

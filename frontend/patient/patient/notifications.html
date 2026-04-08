@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Notifications - ITiVAT MED</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="notifications.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <button onclick="location.href='patient_dashboard.html'">← Back to Dashboard</button>
+    <h1>ITiVAT MED</h1>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="header-content">
+        <div>
+          <h2>Notifications</h2>
+          <p>Stay updated with your health information</p>
+        </div>
+        <button class="btn-mark-all" onclick="markAllAsRead()">
+          ✓ Mark All as Read
+        </button>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS LIST -->
+    <div class="notifications-container">
+      <div class="notifications-list" id="notificationsList">
+        <!-- Notifications will be loaded here by JavaScript -->
+      </div>
+
+      <!-- EMPTY STATE (Hidden by default) -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-icon">🔔</div>
+        <h3>No Notifications</h3>
+        <p>You're all caught up! No new notifications at this time.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="notifications.js"></script>
+
+</body>
+</html>
